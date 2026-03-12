@@ -1,26 +1,57 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+/* Дальше твои кастомизации — всё как ты уже начал делать */
+@theme {
+  --color-background: oklch(0.98 0 0);
+  --color-foreground: oklch(0.15 0.02 260);
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  /* если используешь Geist или другой шрифт */
+  --font-serif: var(--font-geist-serif);
+
+  /* Это наш Abhay цвета? */
+  --color-primary: #2563eb;
+  /* blue-600 пример */
+  --color-border: oklch(0.92 0.01 240);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* Твои кастомные классы — оставь как есть */
+.hidden {
+  opacity: 0;
+  filter: blur(5px);
+  transition: all 0.8s ease;
+}
+
+/* и т.д. */
+.from-bottom {
+  transform: translateY(50px);
+  /* ... */
+}
+
+/* Эффект: вылет снизу */
+.from-bottom {
+  transform: translateY(50px);
+}
+
+/* Эффект: вылет слева */
+.from-left {
+  transform: translateX(-50px);
+}
+
+/* Класс, который JS добавит при скролле */
+.element-show {
+  opacity: 1;
+  filter: blur(0);
+  transform: translate(0, 0);
+}
+
+/* Отключаем анимацию, если пользователь предпочитает экономию энергии или у него слабый ПК */
+@media (prefers-reduced-motion: reduce) {
+  .hidden {
+    transition: none;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+html {
+  scroll-behavior: smooth;
 }
