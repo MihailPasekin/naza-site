@@ -13,8 +13,9 @@ const abhaya = Abhaya_Libre({
 });
 
 export const metadata: Metadata = {
-  title: "MNTN - Your Guide",
-  description: "Travel and Hiking guide",
+  title: "Билд-Оптимум — благоустройство и строительство",
+  description:
+    "Комплексное благоустройство, инженерные сети и современные павильоны — от проекта до сдачи объекта.",
 };
 
 export default function RootLayout({
